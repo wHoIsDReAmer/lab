@@ -51,9 +51,9 @@ seal-cloudflare:
 		clusters/k3s/infra/cert-manager/sealedsecret-cloudflare.yml
 
 seal-vaultwarden:
-	@test -n "$(VAULTWARDEN_ADMIN_TOKEN)" || (echo "VAULTWARDEN_ADMIN_TOKEN is required" >&2; exit 1)
+	@test -n '$(value VAULTWARDEN_ADMIN_TOKEN)' || (echo "VAULTWARDEN_ADMIN_TOKEN is required" >&2; exit 1)
 	$(KUBECTL) -n vaultwarden create secret generic vaultwarden-secret \
-		--from-literal=ADMIN_TOKEN="$(VAULTWARDEN_ADMIN_TOKEN)" \
+		--from-literal=ADMIN_TOKEN='$(value VAULTWARDEN_ADMIN_TOKEN)' \
 		--dry-run=client -o yaml | \
 	$(KUBESEAL) --cert "$(SEAL_CERT)" --format yaml > \
 		clusters/k3s/apps/vaultwarden/sealedsecret.yml
