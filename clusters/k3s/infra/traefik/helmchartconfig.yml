@@ -9,10 +9,10 @@ spec:
       - "--entrypoints.web.http.redirections.entrypoint.to=:443"
       - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
       - "--entrypoints.web.http.redirections.entrypoint.permanent=true"
-      - "--entrypoints.minecraft.address=:25565/tcp"
     ports:
       minecraft:
         port: 25565
-        expose: true
+        expose:
+          default: true
         exposedPort: 25565
         protocol: TCP
